@@ -12,23 +12,15 @@ Blink倍联——免费透明的流量变现神器。600+ 移动媒体选择的�
 
 ## Swift Package Manager
 
-在 Xcode 中选择 **File → Add Package Dependencies**，输入：
+在 Xcode 中选择 **File → Add Package Dependencies**，输入仓库地址：
 
 ```text
 https://github.com/bayescom/iOS_BayesSDK.git
 ```
 
-选择已推送到 GitHub 的 Git tag 对应的精确版本，并把 `MercurySDK` 产品添加到 App Target。Swift 代码中使用 `import MercurySDK`。例如，只有在 `5.0.2` tag 创建并推送后，才能通过远程 SPM 选择精确版本 `5.0.2`。
+选择需要的已发布版本，将 `MercurySDK` 添加到 App Target。Swift 代码中使用 `import MercurySDK`。
 
-**必需的链接设置：** 在 App Target 的 **Build Settings → Other Linker Flags** 中添加 `$(inherited) -ObjC`。MercurySDK 是包含 Objective-C Category 的静态框架；这项设置对应 podspec 中的 `OTHER_LDFLAGS = -ObjC`。SwiftPM 的 binary target 没有等价的安全参数可直接传递此链接选项，因此需要由最终 App Target 设置。
-
-`Package.swift` 的二进制 target 引用 `MercurySDK/MercurySDK.xcframework`；`Sources/MercurySDKLinker/Linker.swift` 只是一个占位源文件，让普通 target 承载与 podspec 一致的 StoreKit、CoreTelephony、AdSupport、SystemConfiguration 和 AVFoundation 五个系统框架链接设置，不包含 SDK 业务代码。SwiftPM 使用 Git tag 作为包版本；仓库中的 `LICENSE` 和本文件承载 podspec 的授权、作者、简介、网站与仓库信息。
-
-podspec 中的 `VALID_ARCHS = x86_64 armv7 arm64` 没有 SwiftPM 对应设置。实际可用架构由 XCFramework 决定：目前提供 iOS 真机 arm64，以及 iOS 模拟器 arm64、x86_64；**不包含 armv7**。
-
-当前仓库中的 XCFramework 和 podspec 版本为 `5.0.2`，`MercuryConfigManager.sdkVersion()` 返回 `5.0.2`。SPM 测试 App 保存在 SDK 仓库外；发布新 tag 后，在该 App 中通过 Git URL 选择精确版本，并核对其 `Package.resolved` 中的提交号与 tag 一致。测试 App 及其锁定文件不属于本仓库。由于仍采用单仓库分发，Xcode 的包文件浏览器可能显示仓库中的 `Example` 和 podspec。
-
-当前 XCFramework 未使用发布团队证书签名。如后续需要更换签名或二进制，应在正式对外发布后创建新版本。
+在 App Target 的 **Build Settings → Other Linker Flags** 中添加 `$(inherited) -ObjC`。
 
 ## CocoaPods
 
