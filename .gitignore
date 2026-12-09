@@ -37,3 +37,7 @@ Carthage/Build
 # `pod install` in .travis.yml
 #
 # Pods/
+
+# This in-repo demo depends on this repository's own release tag.
+# Its lockfile cannot point to the commit that contains itself.
+MercurySDK-SPM-Test/MercurySDKSPMTest.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
