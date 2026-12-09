@@ -62,6 +62,10 @@ __attribute__((deprecated("Use MercuryNativeExpressAdDelegate instead")))
 /// 代理
 @property (nonatomic, weak) id<MercuryNativeExpressAdDelegate> delegate;
 
+/// 广告请求底价，单位：分。
+/// 普通加载须在加载前设置；Server Bidding 须在 getSDKInfo 前设置。
+@property (nonatomic, assign) double bidFloor;
+
 /// 构造方法
 /// @param adspotId 广告位 ID
 - (instancetype)initAdWithAdspotId:(NSString * _Nonnull)adspotId;

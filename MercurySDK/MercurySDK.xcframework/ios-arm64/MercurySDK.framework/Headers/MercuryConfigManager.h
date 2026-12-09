@@ -39,7 +39,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// 预缓存素材资源
 + (void)preloadResources __attribute__((deprecated("接口已废弃，改为SDK获取配置后内部执行")));
 
-/// 设置标准UA
+/// 设置自定义 User-Agent，优先于自动获取的 UA
 + (void)setDefaultUserAgent:(NSString *)ua;
 
 /// 自定义广告角标

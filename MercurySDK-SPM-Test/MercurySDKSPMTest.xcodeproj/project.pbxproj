@@ -362,7 +362,7 @@
 			repositoryURL = "https://github.com/bayescom/iOS_BayesSDK.git";
 			requirement = {
 				kind = exactVersion;
-				version = 5.0.1;
+				version = 5.0.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

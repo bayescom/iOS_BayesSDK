@@ -83,6 +83,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// 实时价格（分）
 @property (nonatomic, assign, readonly) NSInteger price;
 
+/// 广告请求底价，单位：分。
+/// 普通加载须在加载前设置；Server Bidding 须在 getSDKInfo 前设置。
+@property (nonatomic, assign) double bidFloor;
+
 /// 初始方法
 /// @param adspotId 广告Id
 /// @param delegate 代理对象
